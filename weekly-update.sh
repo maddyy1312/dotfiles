@@ -3,8 +3,8 @@ set -euo pipefail
 
 # ==============================================================================
 # Weekly macOS Maintenance Script
-# Upgrades Homebrew formulae/casks, mise runtimes (Java, etc.), uv Python tools,
-# and cleans up old caches/downloads safely.
+# Upgrades Homebrew formulae/casks, mise runtimes (Java 8, 17, 21, 25, etc.),
+# uv Python tools, and cleans up old caches/downloads safely.
 # ==============================================================================
 
 if [[ -x "/opt/homebrew/bin/brew" ]]; then
@@ -43,7 +43,7 @@ else
   warn "Homebrew not found, skipping."
 fi
 
-# 2. mise runtimes (Eclipse Temurin Java 8, 16, 17, 21, 25 + other configured runtimes)
+# 2. mise runtimes (Eclipse Temurin Java 8, 17, 21, 25 + other configured runtimes)
 if command -v mise >/dev/null 2>&1; then
   log "Upgrading mise runtimes within configured major/version ranges..."
   mise upgrade 2>&1 | tee -a "$LOG_FILE" || warn "Some mise runtime upgrades failed."

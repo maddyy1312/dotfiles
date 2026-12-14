@@ -1,6 +1,6 @@
 # macOS Dotfiles & App Setup
 
-Automated macOS environment setup using Homebrew (`Brewfile`), `mise`, `uv`, and `bootstrap.sh`, along with a complete list of applications, repository links, and fresh install storage estimates.
+Automated macOS environment setup using Homebrew (`Brewfile`) and `bootstrap.sh`, along with a complete list of applications, repository links, and fresh install storage estimates.
 
 ## Fresh Mac Setup
 
@@ -19,14 +19,7 @@ Automated macOS environment setup using Homebrew (`Brewfile`), `mise`, `uv`, and
    ./bootstrap.sh
    ```
 
-## Maintenance & Weekly Automation
-
-`bootstrap.sh` automatically installs and enables a `launchd` user agent (`com.maddyy1312.weekly-maintenance`) that runs `weekly-update.sh` every **Sunday at 10:00 AM** (and catches up upon wake if asleep) to upgrade Homebrew formulae/casks, Eclipse Temurin Java builds via `mise` (8, 16, 17, 21, and 25), Python tools via `uv`, and clean old caches.
-
-* **Run weekly maintenance manually anytime:**
-  ```bash
-  ~/dotfiles/weekly-update.sh
-  ```
+## Maintenance Commands
 
 * **Sync newly installed Brew packages back into `Brewfile`:**
   ```bash
@@ -43,6 +36,11 @@ Automated macOS environment setup using Homebrew (`Brewfile`), `mise`, `uv`, and
   brew bundle cleanup --file=~/dotfiles/Brewfile
   ```
 
+* **Run weekly maintenance manually anytime:**
+  ```bash
+  ~/dotfiles/weekly-update.sh
+  ```
+
 ## Application List & Size Estimates
 
 **18.95 GB Total File Size**
@@ -54,9 +52,8 @@ Automated macOS environment setup using Homebrew (`Brewfile`), `mise`, `uv`, and
 | **Homebrew (`brew`)** | [brew.sh](https://brew.sh/) | [Homebrew/brew](https://github.com/Homebrew/brew) | 450 MB |
 | **Git (`git`)** | [git-scm.com](https://git-scm.com/) | [git/git](https://github.com/git/git) | 60 MB |
 | **GitHub CLI (`gh`)** | [cli.github.com](https://cli.github.com/) | [cli/cli](https://github.com/cli/cli) | 45 MB |
-| **mise** | [mise.jdx.dev](https://mise.jdx.dev/) | [jdx/mise](https://github.com/jdx/mise) | 35 MB |
+| **mise** (Temurin Java 8, 17, 21, 25; default 25) | [mise.jdx.dev](https://mise.jdx.dev/) | [jdx/mise](https://github.com/jdx/mise) | 35 MB |
 | **uv** | [docs.astral.sh/uv](https://docs.astral.sh/uv/) | [astral-sh/uv](https://github.com/astral-sh/uv) | 35 MB |
-| **mas** | — | [mas-cli/mas](https://github.com/mas-cli/mas) | 10 MB |
 | *Xcode Command Line Tools* | [developer.apple.com](https://developer.apple.com/xcode/) | *Closed source* | (1.2 GB) |
 
 ### Step 2: Security, Package Inspection & Archive Tools (415 MB)

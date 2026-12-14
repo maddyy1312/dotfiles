@@ -116,10 +116,10 @@ link_file "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"
 link_file "$DOTFILES_DIR/.gitignore_global" "$HOME/.gitignore_global"
 link_file "$DOTFILES_DIR/Brewfile" "$HOME/.Brewfile"
 
-# 7. Install Eclipse Temurin Java versions (8, 16, 17, 21, 25) and default to latest (25)
+# 7. Install Eclipse Temurin Java versions (8, 17, 21, 25) and default to latest (25)
 if command -v mise >/dev/null 2>&1; then
   log "Installing Eclipse Temurin Java versions via mise..."
-  mise install java@temurin-8 java@temurin-16 java@temurin-17 java@temurin-21 java@temurin-25 || warn "Check mise Java version availability for any unsupported release."
+  mise install java@temurin-8 java@temurin-17 java@temurin-21 java@temurin-25 || warn "Check mise Java version availability for any unsupported release."
 
   log "Setting latest Java (temurin-25) as global default..."
   mise use -g java@temurin-25 || warn "Could not set global default java@temurin-25."
