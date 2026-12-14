@@ -27,7 +27,6 @@ link_file() {
   local dest="$2"
 
   if [[ ! -e "$src" ]]; then
-    warn "Source file missing, skipping symlink: $src"
     return
   fi
 
@@ -108,16 +107,16 @@ else
   warn "Brewfile not found at $BREWFILE_PATH. Skipping brew bundle."
 fi
 
-# 6. Symlink dotfiles into $HOME
-log "Symlinking dotfiles..."
-link_file "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
-link_file "$DOTFILES_DIR/.zprofile" "$HOME/.zprofile"
-link_file "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"
-link_file "$DOTFILES_DIR/.gitignore_global" "$HOME/.gitignore_global"
+# 6. Symlink dotfiles into $HOME (if present in repository)
+log "Checking optional dotfiles for symlinking..."
+for dotfile in .zshrc .zprofile .gitconfig .gitignore_global; do
+  link_file "$DOTFILES_DIR/$dotfile" "$HOME/$dotfile"
+done
 link_file "$DOTFILES_DIR/Brewfile" "$HOME/.Brewfile"
 
 # 7. Install Eclipse Temurin Java versions (8, 17, 21, 25) and default to latest (25)
 if command -v mise >/dev/null 2>&1; then
+  export PATH="$HOME/.local/share/mise/shims:$PATH"
   log "Installing Eclipse Temurin Java versions via mise..."
   mise install java@temurin-8 java@temurin-17 java@temurin-21 java@temurin-25 || warn "Check mise Java version availability for any unsupported release."
 
@@ -187,6 +186,7 @@ if [[ -f "$BREWFILE_PATH" ]] && command -v brew >/dev/null 2>&1; then
 fi
 
 if command -v mise >/dev/null 2>&1; then
+  export PATH="$HOME/.local/share/mise/shims:$PATH"
   echo "Installed mise runtimes:"
   mise ls || true
   if command -v java >/dev/null 2>&1; then

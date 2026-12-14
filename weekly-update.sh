@@ -12,7 +12,7 @@ if [[ -x "/opt/homebrew/bin/brew" ]]; then
 elif [[ -x "/usr/local/bin/brew" ]]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
 
 LOG_DIR="${LOG_DIR:-$HOME/.local/log}"
 LOG_FILE="$LOG_DIR/weekly-maintenance.log"
@@ -31,14 +31,14 @@ log "Starting weekly macOS maintenance..."
 # 1. Homebrew update, upgrade & cleanup
 if command -v brew >/dev/null 2>&1; then
   log "Updating Homebrew metadata..."
-  brew update 2>&1 | tee -a "$LOG_FILE"
+  brew update 2>&1 | tee -a "$LOG_FILE" || warn "Homebrew metadata update failed (offline or locked)."
 
   log "Upgrading Homebrew formulae and casks..."
   brew upgrade --greedy-auto-updates 2>&1 | tee -a "$LOG_FILE" || warn "Some Homebrew upgrades encountered issues."
 
   log "Cleaning up old Homebrew downloads and unreferenced dependencies..."
-  brew autoremove 2>&1 | tee -a "$LOG_FILE"
-  brew cleanup --prune=14 2>&1 | tee -a "$LOG_FILE"
+  brew autoremove 2>&1 | tee -a "$LOG_FILE" || warn "Homebrew autoremove encountered issues."
+  brew cleanup --prune=14 2>&1 | tee -a "$LOG_FILE" || warn "Homebrew cleanup encountered issues."
 else
   warn "Homebrew not found, skipping."
 fi
@@ -49,7 +49,7 @@ if command -v mise >/dev/null 2>&1; then
   mise upgrade 2>&1 | tee -a "$LOG_FILE" || warn "Some mise runtime upgrades failed."
 
   log "Pruning unused mise runtime versions..."
-  mise prune --yes 2>&1 | tee -a "$LOG_FILE" || true
+  mise prune --yes 2>&1 | tee -a "$LOG_FILE" || warn "Failed to prune unused mise runtime versions."
 else
   warn "mise not found, skipping."
 fi
@@ -57,11 +57,11 @@ fi
 # 3. uv (Python versions & global CLI tools)
 if command -v uv >/dev/null 2>&1; then
   log "Upgrading uv-managed Python builds and global tools..."
-  uv python upgrade 2>&1 | tee -a "$LOG_FILE" || true
-  uv tool upgrade --all 2>&1 | tee -a "$LOG_FILE" || true
+  uv python upgrade 2>&1 | tee -a "$LOG_FILE" || warn "Some uv Python upgrades failed."
+  uv tool upgrade --all 2>&1 | tee -a "$LOG_FILE" || warn "Some uv tool upgrades failed."
 
   log "Pruning unused uv cache entries..."
-  uv cache prune 2>&1 | tee -a "$LOG_FILE" || true
+  uv cache prune 2>&1 | tee -a "$LOG_FILE" || warn "Failed to prune uv cache entries."
 else
   warn "uv not found, skipping."
 fi
@@ -69,7 +69,7 @@ fi
 # 4. GitHub CLI extensions (if any are installed)
 if command -v gh >/dev/null 2>&1; then
   log "Upgrading GitHub CLI extensions..."
-  gh extension upgrade --all 2>&1 | tee -a "$LOG_FILE" || true
+  gh extension upgrade --all 2>&1 | tee -a "$LOG_FILE" || warn "Some GitHub CLI extension upgrades failed."
 fi
 
 log "Weekly maintenance complete."
