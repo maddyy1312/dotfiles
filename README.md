@@ -1,15 +1,17 @@
 # macOS Dotfiles & App Setup
 
-Automated macOS environment setup using Homebrew (`Brewfile`), `mise`, `uv`, and `bootstrap.sh`.
+Automated macOS environment setup using Homebrew (`Brewfile`), `mise`, `uv`, and `bootstrap.sh`, along with a complete list of applications, repository links, and fresh install storage estimates.
 
 ## Fresh Mac Setup
 
-1. Install Xcode Command Line Tools:
+1. **Install Xcode Command Line Tools:**
    ```bash
    xcode-select --install
    ```
-2. Sign in to the **Mac App Store** (required for `mas` apps in the `Brewfile`).
-3. Clone this repo and run the bootstrap script:
+
+2. **Sign in to the Mac App Store** (required for `mas` apps in the `Brewfile`, such as Goodnotes and Mactracker).
+
+3. **Clone this repository and run the bootstrap script:**
    ```bash
    git clone https://github.com/maddyy1312/dotfiles.git ~/dotfiles
    cd ~/dotfiles
@@ -17,107 +19,130 @@ Automated macOS environment setup using Homebrew (`Brewfile`), `mise`, `uv`, and
    ./bootstrap.sh
    ```
 
-## Application Inventory
-
-### Step 1: CLI Tools & Runtimes (0.65 GB)
-| Application | Description | Website | GitHub |
-| :--- | :--- | :--- | :--- |
-| **Homebrew** | macOS package manager | [brew.sh](https://brew.sh) | [Homebrew/brew](https://github.com/Homebrew/brew) |
-| **Git** | Distributed version control | [git-scm.com](https://git-scm.com) | [git/git](https://github.com/git/git) |
-| **GitHub CLI (`gh`)** | Official GitHub terminal tool | [cli.github.com](https://cli.github.com) | [cli/cli](https://github.com/cli/cli) |
-| **mise** | Polyglot runtime & Java version manager (Temurin 8, 16, 17, 21, 25) | [mise.jdx.dev](https://mise.jdx.dev) | [jdx/mise](https://github.com/jdx/mise) |
-| **uv** | Fast Python package & project manager | [docs.astral.sh/uv](https://docs.astral.sh/uv) | [astral-sh/uv](https://github.com/astral-sh/uv) |
-| **mas** | Mac App Store CLI | — | [mas-cli/mas](https://github.com/mas-cli/mas) |
-
-### Step 2: Browsers (0.95 GB)
-| Application | Description | Website | GitHub |
-| :--- | :--- | :--- | :--- |
-| **Firefox** | Privacy-focused web browser | [mozilla.org/firefox](https://www.mozilla.org/firefox/) | — |
-| **Zen Browser** | Minimalist Firefox-based browser | [zen-browser.app](https://zen-browser.app) | [zen-browser/desktop](https://github.com/zen-browser/desktop) |
-| **Google Chrome** | Chromium web browser | [google.com/chrome](https://www.google.com/chrome/) | — |
-
-### Step 3: Productivity & Notes (3.85 GB)
-| Application | Description | Website | GitHub |
-| :--- | :--- | :--- | :--- |
-| **Microsoft Office** | Word, Excel, PowerPoint suite | [microsoft.com](https://www.microsoft.com/microsoft-365) | — |
-| **Notion** | Connected workspace & docs | [notion.so](https://www.notion.so) | — |
-| **Obsidian** | Local-first Markdown knowledge base | [obsidian.md](https://obsidian.md) | — |
-| **Goodnotes** | Digital notebooks & PDF annotation | [goodnotes.com](https://www.goodnotes.com) | — |
-
-### Step 4: System Utilities, Security & Hardware Tools (1.45 GB)
-| Application | Description | Website | GitHub |
-| :--- | :--- | :--- | :--- |
-| **Raycast** | Extensible launcher & productivity tool | [raycast.com](https://www.raycast.com) | [raycast/extensions](https://github.com/raycast/extensions) |
-| **ChatGPT** | Official desktop AI assistant | [chatgpt.com](https://chatgpt.com) | — |
-| **Karabiner-Elements** | Keyboard customizer & remapper | [karabiner-elements.pqrs.org](https://karabiner-elements.pqrs.org) | [pqrs-org/Karabiner-Elements](https://github.com/pqrs-org/Karabiner-Elements) |
-| **AppCleaner** | Thorough app uninstaller | [freemacsoft.net/appcleaner](https://freemacsoft.net/appcleaner/) | — |
-| **AlDente** | MacBook battery charge limiter | [apphousekitchen.com](https://apphousekitchen.com) | [AppHouseKitchen/AlDente-Charge-Limiter](https://github.com/AppHouseKitchen/AlDente-Charge-Limiter) |
-| **Macs Fan Control** | Fan speed & temperature monitor | [crystalidea.com](https://crystalidea.com/macs-fan-control) | — |
-| **OnyX** | macOS maintenance & system utility | [titanium-software.fr](https://www.titanium-software.fr/en/onyx.html) | — |
-| **DaisyDisk** | Visual disk space analyzer | [daisydiskapp.com](https://daisydiskapp.com) | — |
-| **Suspicious Package** | macOS installer `.pkg` inspector | [mothersruin.com](https://www.mothersruin.com/software/SuspiciousPackage/) | — |
-| **MacPacker** | Lightweight archive previewer & extractor | [macpacker.app](https://macpacker.app) | [sarensw/MacPacker](https://github.com/sarensw/MacPacker) |
-| **Keka** | File archiver & compressor | [keka.io](https://www.keka.io) | [aonez/Keka](https://github.com/aonez/Keka) |
-| **Mactracker** | Apple hardware & OS specs database | [mactracker.ca](https://mactracker.ca) | — |
-| **WhatCable** | Cable & port specification reference | [whatcable.com](https://whatcable.com) | — |
-| **Vorssaint** | macOS utility tool | — | — |
-| **ProtonVPN** | Encrypted VPN client | [protonvpn.com](https://protonvpn.com) | [ProtonVPN](https://github.com/ProtonVPN) |
-
-### Step 5: Media & Creative Suite (1.35 GB)
-| Application | Description | Website | GitHub |
-| :--- | :--- | :--- | :--- |
-| **IINA** | Modern macOS media player | [iina.io](https://iina.io) | [iina/iina](https://github.com/iina/iina) |
-| **PhotoCraft** | Open-source image editor | — | — |
-| **FilmCraft** | Open-source video editor | — | — |
-| **PdfCraft** | Open-source PDF editor | — | — |
-| **EffectCraft** | Open-source visual effects tool | — | — |
-
-### Step 6: Development & Virtualization (4.85 GB)
-| Application | Description | Website | GitHub |
-| :--- | :--- | :--- | :--- |
-| **Visual Studio Code** | Extensible code editor | [code.visualstudio.com](https://code.visualstudio.com) | [microsoft/vscode](https://github.com/microsoft/vscode) |
-| **Godot** | Open-source 2D/3D game engine | [godotengine.org](https://godotengine.org) | [godotengine/godot](https://github.com/godotengine/godot) |
-| **Unity Hub** | Unity engine version & project manager | [unity.com](https://unity.com) | — |
-| **VMware Fusion** | Virtual machine hypervisor | [vmware.com](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) | — |
-
-### Step 7: Gaming & Emulation (5.85 GB)
-| Application | Description | Website | GitHub |
-| :--- | :--- | :--- | :--- |
-| **Steam** | PC & Mac digital game store | [store.steampowered.com](https://store.steampowered.com) | — |
-| **Epic Games Launcher** | Epic Games store & launcher | [store.epicgames.com](https://store.epicgames.com) | — |
-| **Heroic Games Launcher** | Open-source GOG/Epic/Amazon launcher | [heroicgameslauncher.com](https://heroicgameslauncher.com) | [Heroic-Games-Launcher/HeroicGamesLauncher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) |
-| **Discord** | Voice, video & text chat | [discord.com](https://discord.com) | — |
-| **Prism Launcher** | Custom open-source Minecraft launcher | [prismlauncher.org](https://prismlauncher.org) | [PrismLauncher/PrismLauncher](https://github.com/PrismLauncher/PrismLauncher) |
-| **Modrinth App** | Open-source Minecraft mod manager | [modrinth.com](https://modrinth.com/app) | [modrinth/code](https://github.com/modrinth/code) |
-| **CurseForge** | Mod manager for Minecraft & games | [curseforge.com](https://www.curseforge.com) | — |
-| **PCSX2** | PlayStation 2 emulator | [pcsx2.net](https://pcsx2.net) | [PCSX2/pcsx2](https://github.com/PCSX2/pcsx2) |
-| **Dolphin** | GameCube & Wii emulator | [dolphin-emu.org](https://dolphin-emu.org) | [dolphin-emu/dolphin](https://github.com/dolphin-emu/dolphin) |
-| **Roblox** | Online game platform | [roblox.com](https://www.roblox.com) | — |
-
-### Step 8: Storage Summary
-**18.95 GB Total File Size**
-
 ## Maintenance & Weekly Automation
 
-`bootstrap.sh` automatically installs and enables a `launchd` user agent (`com.maddyy1312.weekly-maintenance`) that runs `weekly-update.sh` every **Sunday at 10:00 AM** (and catches up upon wake if asleep) to upgrade Homebrew formulae/casks, Eclipse Temurin Java builds via `mise`, Python tools via `uv`, and clean old caches.
+`bootstrap.sh` automatically installs and enables a `launchd` user agent (`com.maddyy1312.weekly-maintenance`) that runs `weekly-update.sh` every **Sunday at 10:00 AM** (and catches up upon wake if asleep) to upgrade Homebrew formulae/casks, Eclipse Temurin Java builds via `mise` (8, 16, 17, 21, and 25), Python tools via `uv`, and clean old caches.
 
-- **Run maintenance manually anytime:**
+* **Run weekly maintenance manually anytime:**
   ```bash
   ~/dotfiles/weekly-update.sh
   ```
-- **Sync newly installed Brew packages back into `Brewfile`:**
+
+* **Sync newly installed Brew packages back into `Brewfile`:**
   ```bash
   brew bundle dump --force --describe --file=~/dotfiles/Brewfile
   ```
-- **Verify all listed packages are installed:**
+
+* **Verify all listed packages are installed:**
   ```bash
   brew bundle check --file=~/dotfiles/Brewfile
   ```
 
+* **Remove packages not listed in `Brewfile` (dry run first):**
+  ```bash
+  brew bundle cleanup --file=~/dotfiles/Brewfile
+  ```
+
+## Application List & Size Estimates
+
+**18.95 GB Total File Size**
+
+### Step 1: Package Managers & Core CLI (750 MB)
+
+| Application / Tool | Website | GitHub Repository | Size |
+| :--- | :--- | :--- | :--- |
+| **Homebrew (`brew`)** | [brew.sh](https://brew.sh/) | [Homebrew/brew](https://github.com/Homebrew/brew) | 450 MB |
+| **Git (`git`)** | [git-scm.com](https://git-scm.com/) | [git/git](https://github.com/git/git) | 60 MB |
+| **GitHub CLI (`gh`)** | [cli.github.com](https://cli.github.com/) | [cli/cli](https://github.com/cli/cli) | 45 MB |
+| **mise** | [mise.jdx.dev](https://mise.jdx.dev/) | [jdx/mise](https://github.com/jdx/mise) | 35 MB |
+| **uv** | [docs.astral.sh/uv](https://docs.astral.sh/uv/) | [astral-sh/uv](https://github.com/astral-sh/uv) | 35 MB |
+| **mas** | — | [mas-cli/mas](https://github.com/mas-cli/mas) | 10 MB |
+| *Xcode Command Line Tools* | [developer.apple.com](https://developer.apple.com/xcode/) | *Closed source* | (1.2 GB) |
+
+### Step 2: Security, Package Inspection & Archive Tools (415 MB)
+
+| Application | Website | GitHub Repository | Size |
+| :--- | :--- | :--- | :--- |
+| **Suspicious Package** | [mothersruin.com/software/SuspiciousPackage](https://mothersruin.com/software/SuspiciousPackage/) | *Closed source* | 35 MB |
+| **ProtonVPN** | [protonvpn.com](https://protonvpn.com/) | [ProtonVPN/ios-mac-app](https://github.com/ProtonVPN/ios-mac-app) | 260 MB |
+| **MacPacker** | [macpacker.app](https://macpacker.app/) | [MacPacker/MacPacker](https://github.com/MacPacker/MacPacker) | 25 MB |
+| **Keka** | [keka.io](https://www.keka.io/) | [aonez/Keka](https://github.com/aonez/Keka) | 95 MB |
+
+### Step 3: System Utilities, Input & Hardware Tools (1.14 GB)
+
+| Application | Website | GitHub Repository | Size |
+| :--- | :--- | :--- | :--- |
+| **Raycast** | [raycast.com](https://www.raycast.com/) | [raycast/extensions](https://github.com/raycast/extensions) | 180 MB |
+| **ChatGPT** | [openai.com/chatgpt/desktop](https://openai.com/chatgpt/desktop/) | *Closed source* | 180 MB |
+| **Vorssaint** | [vorssaint.com](https://vorssaint.com/) | [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-utils) | 40 MB |
+| **Karabiner-Elements** | [karabiner-elements.pqrs.org](https://karabiner-elements.pqrs.org/) | [pqrs-org/Karabiner-Elements](https://github.com/pqrs-org/Karabiner-Elements) | 65 MB |
+| **AppCleaner** | [freemacsoft.net/appcleaner](https://freemacsoft.net/appcleaner/) | *Closed source* | 15 MB |
+| **DaisyDisk** | [daisydiskapp.com](https://daisydiskapp.com/) | *Closed source* | 30 MB |
+| **AlDente** | [apphousekitchen.com](https://apphousekitchen.com/) | [AppHouseKitchen/AlDente-Battery_Care_and_Monitoring](https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring) | 55 MB |
+| **Macs Fan Control** | [crystalidea.com/macs-fan-control](https://crystalidea.com/macs-fan-control) | *Closed source* | 45 MB |
+| **OnyX** | [titanium-software.fr/en/onyx.html](https://www.titanium-software.fr/en/onyx.html) | *Closed source* | 60 MB |
+| **Mactracker** | [mactracker.ca](https://mactracker.ca/) | *Closed source* | 230 MB |
+| **WhatCable** | [whatcable.uk](https://whatcable.uk/) | [darrylmorley/whatcable](https://github.com/darrylmorley/whatcable) | 20 MB |
+| **IINA** | [iina.io](https://iina.io/) | [iina/iina](https://github.com/iina/iina) | 220 MB |
+
+### Step 4: Browsers (1.26 GB)
+
+| Application | Website | GitHub Repository | Size |
+| :--- | :--- | :--- | :--- |
+| **Firefox** | [mozilla.org/firefox](https://www.mozilla.org/firefox/) | [mozilla-firefox/firefox](https://github.com/mozilla-firefox/firefox) | 380 MB |
+| **Zen Browser** | [zen-browser.app](https://zen-browser.app/) | [zen-browser/desktop](https://github.com/zen-browser/desktop) | 380 MB |
+| **Google Chrome** | [google.com/chrome](https://www.google.com/chrome/) | *Closed source* | 500 MB |
+
+### Step 5: Productivity & Notes (8.82 GB)
+
+| Application | Website | GitHub Repository | Size |
+| :--- | :--- | :--- | :--- |
+| **Microsoft Word, PowerPoint, Excel** | [microsoft.com/microsoft-365/mac](https://www.microsoft.com/microsoft-365/mac) | *Closed source* | 6.5 GB |
+| **Goodnotes** | [goodnotes.com](https://www.goodnotes.com/) | *Closed source* | 650 MB |
+| **Obsidian** | [obsidian.md](https://obsidian.md/) | [obsidianmd](https://github.com/obsidianmd) | 320 MB |
+| **Notion** | [notion.com/desktop](https://www.notion.com/desktop) | *Closed source* | 350 MB |
+| **PhotoCraft** | [getartcraft.com/apps/photocraft](https://getartcraft.com/apps/photocraft) | [storytold/photocraft](https://github.com/storytold/photocraft) | 250 MB |
+| **FilmCraft** | [getartcraft.com/apps/filmcraft](https://getartcraft.com/apps/filmcraft) | [storytold/filmcraft](https://github.com/storytold/filmcraft) | 250 MB |
+| **PdfCraft** | [getartcraft.com/apps/pdfcraft](https://getartcraft.com/apps/pdfcraft) | [storytold/pdfcraft](https://github.com/storytold/pdfcraft) | 250 MB |
+| **EffectCraft** | [getartcraft.com/apps/effectcraft](https://getartcraft.com/apps/effectcraft) | [storytold/effectcraft](https://github.com/storytold/effectcraft) | 250 MB |
+
+### Step 6: Development & Game Engines (1.25 GB)
+
+| Application | Website | GitHub Repository | Size |
+| :--- | :--- | :--- | :--- |
+| **Visual Studio Code** | [code.visualstudio.com](https://code.visualstudio.com/) | [microsoft/vscode](https://github.com/microsoft/vscode) | 550 MB |
+| **Godot** | [godotengine.org](https://godotengine.org/) | [godotengine/godot](https://github.com/godotengine/godot) | 250 MB |
+| **Unity (Unity Hub)** | [unity.com/download](https://unity.com/download) | [Unity-Technologies](https://github.com/Unity-Technologies) | 450 MB |
+
+### Step 7: Virtualization, Game Launchers & Emulators (1.85 GB)
+
+| Application | Website | GitHub Repository | Size |
+| :--- | :--- | :--- | :--- |
+| **VMware Fusion** | [vmware.com](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) | *Closed source* | 1.4 GB |
+| **Heroic Games Launcher** | [heroicgameslauncher.com](https://heroicgameslauncher.com/) | [Heroic-Games-Launcher/HeroicGamesLauncher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) | 280 MB |
+| **PCSX2** | [pcsx2.net](https://pcsx2.net/) | [PCSX2/pcsx2](https://github.com/PCSX2/pcsx2) | 110 MB |
+| **Dolphin** | [dolphin-emu.org](https://dolphin-emu.org/) | [dolphin-emu/dolphin](https://github.com/dolphin-emu/dolphin) | 60 MB |
+
+### Step 8: Games & Launchers (3.48 GB)
+
+| Application | Website | GitHub Repository | Size |
+| :--- | :--- | :--- | :--- |
+| **Discord** | [discord.com/download](https://discord.com/download) | *Closed source* | 380 MB |
+| **Steam** | [store.steampowered.com/about](https://store.steampowered.com/about/) | *Closed source* | 1.1 GB |
+| **Epic Games Launcher** | [store.epicgames.com/download](https://store.epicgames.com/download) | *Closed source* | 950 MB |
+| **Roblox** | [roblox.com/download](https://www.roblox.com/download) | *Closed source* | 350 MB |
+| **Prism Launcher (Minecraft)** | [prismlauncher.org](https://prismlauncher.org/) | [PrismLauncher/PrismLauncher](https://github.com/PrismLauncher/PrismLauncher) | 120 MB |
+| **Modrinth App (Minecraft)** | [modrinth.com/app](https://modrinth.com/app) | [modrinth/code](https://github.com/modrinth/code) | 280 MB |
+| **CurseForge (Minecraft)** | [curseforge.com/download/app](https://www.curseforge.com/download/app) | *Closed source* | 300 MB |
+
+---
+
 ## Paid Programs (Excluded from Dotfiles)
 
-| Application | Purpose | Website |
-| :--- | :--- | :--- |
-| **Parallels Desktop** | Commercial Windows/Linux virtualization for Apple Silicon | [parallels.com](https://www.parallels.com) |
-| **CrossOver** | Run Windows apps/games on macOS without a full VM | [codeweavers.com/crossover](https://www.codeweavers.com/crossover) |
-| **BetterZip** | Commercial archive manager & preset automation tool | [macitbetter.com](https://macitbetter.com) |
+These paid applications are intentionally excluded from `Brewfile` and are only installed manually if a license is active:
+
+| Application | Category | Website | Size |
+| :--- | :--- | :--- | :--- |
+| **BetterZip** | Archive Manager | [macitbetter.com](https://macitbetter.com/) | 95 MB |
+| **Parallels Desktop** | Virtualization | [parallels.com/products/desktop](https://www.parallels.com/products/desktop/) | 900 MB |
+| **CrossOver** | Windows Compatibility Layer | [codeweavers.com/crossover](https://www.codeweavers.com/crossover) | 1.5 GB |
