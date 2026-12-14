@@ -36,16 +36,13 @@ Automated macOS environment setup using Homebrew (`Brewfile`) and `bootstrap.sh`
   brew bundle cleanup --file=~/dotfiles/Brewfile
   ```
 
-## Storage Summary (Fresh Install)
+## Storage Summary
 
-* **Base Apps & CLI Only (Clean Install):** **~18.95 GB**
-* **Realistic Configured Footprint** *(adding 1 Windows ARM VM in VMware Fusion, 1 Unity Editor version with build modules, and moderate game modpacks/caches)*: **~65 GB – 115 GB+** *(before Steam/Epic game libraries)*
+**18.95 GB Total File Size**
 
 ## Complete Application Inventory & Size Estimates
 
-*Sizes reflect installed `.app` and CLI footprints on Apple Silicon macOS prior to user data, virtual machine disk images, Unity Editor SDKs, or downloaded game libraries.*
-
-### Phase 1: Package Managers & Core CLI (~750 MB Total)
+### Step 1: Package Managers & Core CLI (750 MB)
 
 | Application / Tool | Website | GitHub Repository | Est. Fresh Size |
 | :--- | :--- | :--- | :--- |
@@ -56,7 +53,7 @@ Automated macOS environment setup using Homebrew (`Brewfile`) and `bootstrap.sh`
 | **uv** | [docs.astral.sh/uv](https://docs.astral.sh/uv/) | [astral-sh/uv](https://github.com/astral-sh/uv) | ~35 MB |
 | *Xcode Command Line Tools (prerequisite)* | [developer.apple.com](https://developer.apple.com/xcode/) | *Closed source* | *(~1.2 GB — excluded from base)* |
 
-### Phase 2: Security, Package Inspection & Archive Tools (~415 MB Total)
+### Step 2: Security, Package Inspection & Archive Tools (415 MB)
 
 | Application | Website | GitHub Repository | Est. Fresh Size |
 | :--- | :--- | :--- | :--- |
@@ -65,7 +62,7 @@ Automated macOS environment setup using Homebrew (`Brewfile`) and `bootstrap.sh`
 | **MacPacker** | [macpacker.app](https://macpacker.app/) | [MacPacker/MacPacker](https://github.com/MacPacker/MacPacker) | ~25 MB |
 | **Keka** | [keka.io](https://www.keka.io/) | [aonez/Keka](https://github.com/aonez/Keka) | ~95 MB |
 
-### Phase 3: System Utilities, Input & Hardware Tools (~1.14 GB Total)
+### Step 3: System Utilities, Input & Hardware Tools (1.14 GB)
 
 | Application | Website | GitHub Repository | Est. Fresh Size |
 | :--- | :--- | :--- | :--- |
@@ -82,7 +79,7 @@ Automated macOS environment setup using Homebrew (`Brewfile`) and `bootstrap.sh`
 | **WhatCable** | [whatcable.uk](https://whatcable.uk/) | [darrylmorley/whatcable](https://github.com/darrylmorley/whatcable) | ~20 MB |
 | **IINA** | [iina.io](https://iina.io/) | [iina/iina](https://github.com/iina/iina) | ~220 MB |
 
-### Phase 4: Browsers (~1.26 GB Total)
+### Step 4: Browsers (1.26 GB)
 
 | Application | Website | GitHub Repository | Est. Fresh Size |
 | :--- | :--- | :--- | :--- |
@@ -90,7 +87,7 @@ Automated macOS environment setup using Homebrew (`Brewfile`) and `bootstrap.sh`
 | **Zen Browser** | [zen-browser.app](https://zen-browser.app/) | [zen-browser/desktop](https://github.com/zen-browser/desktop) | ~380 MB |
 | **Google Chrome** | [google.com/chrome](https://www.google.com/chrome/) | *Closed source* | ~500 MB |
 
-### Phase 5: Productivity & Notes (~8.82 GB Total)
+### Step 5: Productivity & Notes (8.82 GB)
 
 | Application | Website | GitHub Repository | Est. Fresh Size |
 | :--- | :--- | :--- | :--- |
@@ -103,7 +100,7 @@ Automated macOS environment setup using Homebrew (`Brewfile`) and `bootstrap.sh`
 | **PdfCraft** | [getartcraft.com/apps/pdfcraft](https://getartcraft.com/apps/pdfcraft) | [storytold/pdfcraft](https://github.com/storytold/pdfcraft) | ~250 MB |
 | **EffectCraft** | [getartcraft.com/apps/effectcraft](https://getartcraft.com/apps/effectcraft) | [storytold/effectcraft](https://github.com/storytold/effectcraft) | ~250 MB |
 
-### Phase 6: Development & Game Engines (~1.25 GB Base Total)
+### Step 6: Development & Game Engines (1.25 GB Base)
 
 | Application | Website | GitHub Repository | Est. Fresh Size |
 | :--- | :--- | :--- | :--- |
@@ -111,7 +108,7 @@ Automated macOS environment setup using Homebrew (`Brewfile`) and `bootstrap.sh`
 | **Godot** | [godotengine.org](https://godotengine.org/) | [godotengine/godot](https://github.com/godotengine/godot) | ~250 MB |
 | **Unity (Unity Hub)** | [unity.com/download](https://unity.com/download) | [Unity-Technologies](https://github.com/Unity-Technologies) | ~450 MB *(launcher only; +8–25 GB per Editor version)* |
 
-### Phase 7: Virtualization, Game Launchers & Emulators (~1.85 GB Base Total)
+### Step 7: Virtualization, Game Launchers & Emulators (1.85 GB Base)
 
 | Application | Website | GitHub Repository | Est. Fresh Size |
 | :--- | :--- | :--- | :--- |
@@ -120,7 +117,7 @@ Automated macOS environment setup using Homebrew (`Brewfile`) and `bootstrap.sh`
 | **PCSX2** | [pcsx2.net](https://pcsx2.net/) | [PCSX2/pcsx2](https://github.com/PCSX2/pcsx2) | ~110 MB |
 | **Dolphin** | [dolphin-emu.org](https://dolphin-emu.org/) | [dolphin-emu/dolphin](https://github.com/dolphin-emu/dolphin) | ~60 MB |
 
-### Phase 8: Games & Launchers (~3.48 GB Launchers Total)
+### Step 8: Games & Launchers (3.48 GB Launchers)
 
 | Application | Website | GitHub Repository | Est. Fresh Size |
 | :--- | :--- | :--- | :--- |
