@@ -164,12 +164,44 @@ if [[ -f "$DOTFILES_DIR/weekly-update.sh" ]]; then
 EOF
 
   USER_DOMAIN="gui/$(id -u)"
-  launchctl bootout "${USER_DOMAIN}/${PLIST_LABEL}" >/dev/null 2>&1 || true
-  launchctl enable "${USER_DOMAIN}/${PLIST_LABEL}"
-  launchctl bootstrap "${USER_DOMAIN}" "${PLIST_DEST}"
-  echo "Enabled and loaded ${PLIST_LABEL} (runs every Sunday at 10:00 AM)."
+  if launchctl print "${USER_DOMAIN}" >/dev/null 2>&1; then
+    launchctl bootout "${USER_DOMAIN}/${PLIST_LABEL}" >/dev/null 2>&1 || true
+    launchctl enable "${USER_DOMAIN}/${PLIST_LABEL}"
+    launchctl bootstrap "${USER_DOMAIN}" "${PLIST_DEST}"
+    echo "Enabled and loaded ${PLIST_LABEL} (runs every Sunday at 10:00 AM)."
+  else
+    warn "No active macOS GUI session detected (e.g., SSH); plist written to ${PLIST_DEST} and will load automatically at next GUI login."
+  fi
 else
   warn "weekly-update.sh not found at $DOTFILES_DIR/weekly-update.sh. Skipping LaunchAgent setup."
+fi
+
+# 9. Post-install verification check
+log "Running post-install verification..."
+if [[ -f "$BREWFILE_PATH" ]] && command -v brew >/dev/null 2>&1; then
+  if brew bundle check --file="$BREWFILE_PATH"; then
+    echo "Homebrew check: all Brewfile packages are installed."
+  else
+    warn "Some Brewfile packages are missing or require Mac App Store sign-in."
+  fi
+fi
+
+if command -v mise >/dev/null 2>&1; then
+  echo "Installed mise runtimes:"
+  mise ls || true
+  if command -v java >/dev/null 2>&1; then
+    echo "Active Java version:"
+    java -version 2>&1 || true
+  fi
+fi
+
+if [[ -f "$PLIST_DEST" ]]; then
+  USER_DOMAIN="gui/$(id -u)"
+  if launchctl print "${USER_DOMAIN}/${PLIST_LABEL}" >/dev/null 2>&1; then
+    echo "LaunchAgent check: ${PLIST_LABEL} is loaded and active."
+  else
+    echo "LaunchAgent check: plist present at ${PLIST_DEST} (will activate on GUI login)."
+  fi
 fi
 
 log "Bootstrap complete."

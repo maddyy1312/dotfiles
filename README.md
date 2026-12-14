@@ -43,7 +43,7 @@ Automated macOS environment setup using Homebrew (`Brewfile`) and `bootstrap.sh`
 
 ## Application List & Size Estimates
 
-**18.95 GB Total File Size**
+**19.45 GB Total File Size**
 
 ### Step 1: Package Managers & Core CLI (750 MB)
 
@@ -111,11 +111,12 @@ Automated macOS environment setup using Homebrew (`Brewfile`) and `bootstrap.sh`
 | **Godot** | [godotengine.org](https://godotengine.org/) | [godotengine/godot](https://github.com/godotengine/godot) | 250 MB |
 | **Unity (Unity Hub)** | [unity.com/download](https://unity.com/download) | [Unity-Technologies](https://github.com/Unity-Technologies) | 450 MB |
 
-### Step 7: Virtualization, Game Launchers & Emulators (1.85 GB)
+### Step 7: Virtualization, Game Launchers & Emulators (2.35 GB)
 
 | Application | Website | GitHub Repository | Size |
 | :--- | :--- | :--- | :--- |
 | **VMware Fusion** | [vmware.com](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) | *Closed source* | 1.4 GB |
+| **UTM** | [mac.getutm.app](https://mac.getutm.app/) | [utmapp/UTM](https://github.com/utmapp/UTM) | 500 MB |
 | **Heroic Games Launcher** | [heroicgameslauncher.com](https://heroicgameslauncher.com/) | [Heroic-Games-Launcher/HeroicGamesLauncher](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) | 280 MB |
 | **PCSX2** | [pcsx2.net](https://pcsx2.net/) | [PCSX2/pcsx2](https://github.com/PCSX2/pcsx2) | 110 MB |
 | **Dolphin** | [dolphin-emu.org](https://dolphin-emu.org/) | [dolphin-emu/dolphin](https://github.com/dolphin-emu/dolphin) | 60 MB |

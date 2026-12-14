@@ -50,6 +50,7 @@ cask "visual-studio-code"
 cask "godot"
 cask "unity-hub"
 cask "vmware-fusion"
+cask "utm"
 
 # --- Gaming & Emulation ---
 cask "steam"
