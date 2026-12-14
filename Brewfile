@@ -1,9 +1,9 @@
 # ==============================================================================
 # macOS Setup Brewfile
 # Usage:
-#   Install everything:   brew bundle --file=~/Brewfile
-#   Check drift/missing:  brew bundle check --file=~/Brewfile
-#   Cleanup unlisted:     brew bundle cleanup --file=~/Brewfile
+#   Install everything:   brew bundle --file=~/dotfiles/Brewfile
+#   Check drift/missing:  brew bundle check --file=~/dotfiles/Brewfile
+#   Cleanup unlisted:     brew bundle cleanup --file=~/dotfiles/Brewfile
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -28,12 +28,12 @@ cask "suspicious-package"
 cask "protonvpn"
 cask "macpacker"
 cask "keka"
-cask "betterzip"
 
 # ------------------------------------------------------------------------------
 # Phase 3: System Utilities, Input & Hardware Tools
 # ------------------------------------------------------------------------------
 cask "raycast"
+cask "chatgpt"
 cask "vorssaint"
 cask "karabiner-elements"
 cask "appcleaner"
@@ -45,20 +45,18 @@ cask "darrylmorley/whatcable/whatcable"
 cask "iina"
 
 # ------------------------------------------------------------------------------
-# Phase 4: Browsers (Main & Uni)
+# Phase 4: Browsers
 # ------------------------------------------------------------------------------
 cask "firefox"
 cask "zen"
-cask "google-chrome" # Check uni portal for custom Secure Exam builds/profiles
+cask "google-chrome"
 
 # ------------------------------------------------------------------------------
-# Phase 5: Productivity, Notes & AI Clients
+# Phase 5: Productivity & Notes
 # ------------------------------------------------------------------------------
 cask "microsoft-office" # Word, PowerPoint, Excel
 cask "obsidian"
 cask "notion"
-cask "chatgpt"
-cask "claude"
 cask "photocraft"
 cask "filmcraft"
 cask "pdfcraft"
@@ -72,11 +70,9 @@ cask "godot"
 cask "unity-hub"
 
 # ------------------------------------------------------------------------------
-# Phase 7: Virtualization, Translation Layers & Emulators
+# Phase 7: Virtualization, Game Launchers & Emulators
 # ------------------------------------------------------------------------------
-cask "parallels"
 cask "vmware-fusion"
-cask "crossover"
 cask "heroic"
 cask "pcsx2"
 cask "dolphin"
@@ -97,9 +93,3 @@ cask "curseforge"
 # ------------------------------------------------------------------------------
 mas "Goodnotes", id: 1444383602
 mas "Mactracker", id: 430255202
-
-# ------------------------------------------------------------------------------
-# Manual Post-Install Checklist (Not packaged in Homebrew / MAS)
-# ------------------------------------------------------------------------------
-# - Gemini: Open https://gemini.google.com in Safari -> File -> Add to Dock
-# - AutoClicker: Download release from https://github.com/othyn/macos-auto-clicker/releases

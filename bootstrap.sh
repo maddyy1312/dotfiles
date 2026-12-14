@@ -4,10 +4,11 @@ set -euo pipefail
 # ==============================================================================
 # Fresh macOS Bootstrap Script
 # Usage:
-#   DOTFILES_REPO="https://github.com/<your-user>/dotfiles.git" ./bootstrap.sh
+#   ./bootstrap.sh
+#   DOTFILES_REPO="https://github.com/maddyy1312/dotfiles.git" ./bootstrap.sh
 # ==============================================================================
 
-DOTFILES_REPO="${DOTFILES_REPO:-https://github.com/YOUR_USERNAME/dotfiles.git}"
+DOTFILES_REPO="${DOTFILES_REPO:-https://github.com/maddyy1312/dotfiles.git}"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
 BREWFILE_PATH="${BREWFILE_PATH:-$DOTFILES_DIR/Brewfile}"
 
@@ -51,11 +52,6 @@ elif [[ -x "/usr/local/bin/brew" ]]; then
 fi
 
 # 4. Clone or update dotfiles repository
-if [[ "$DOTFILES_REPO" == *"YOUR_USERNAME/dotfiles.git"* ]]; then
-  warn "DOTFILES_REPO is still set to the placeholder URL. Pass DOTFILES_REPO=<your-git-url> when running."
-  exit 1
-fi
-
 if [[ -d "$DOTFILES_DIR/.git" ]]; then
   log "Updating existing dotfiles repo in $DOTFILES_DIR..."
   git -C "$DOTFILES_DIR" pull --ff-only
