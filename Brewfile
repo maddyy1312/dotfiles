@@ -1,95 +1,68 @@
 # ==============================================================================
-# macOS Setup Brewfile
-# Usage:
-#   Install everything:   brew bundle --file=~/dotfiles/Brewfile
-#   Check drift/missing:  brew bundle check --file=~/dotfiles/Brewfile
-#   Cleanup unlisted:     brew bundle cleanup --file=~/dotfiles/Brewfile
+# Homebrew Bundle (Brewfile)
 # ==============================================================================
 
-# ------------------------------------------------------------------------------
-# Taps (Third-party repositories)
-# ------------------------------------------------------------------------------
-tap "darrylmorley/whatcable"
+# --- Taps ---
+tap "homebrew/bundle"
 
-# ------------------------------------------------------------------------------
-# Phase 1: Package Managers & Core CLI
-# (Note: Homebrew itself must be installed before running `brew bundle`)
-# ------------------------------------------------------------------------------
+# --- CLI Tools & Runtimes ---
 brew "git"
 brew "gh"
 brew "mise"
 brew "uv"
-brew "mas" # Enables automated Mac App Store installs below
+brew "mas"
 
-# ------------------------------------------------------------------------------
-# Phase 2: Security, Package Inspection & Archive Tools
-# ------------------------------------------------------------------------------
-cask "suspicious-package"
-cask "protonvpn"
-cask "macpacker"
-cask "keka"
-
-# ------------------------------------------------------------------------------
-# Phase 3: System Utilities, Input & Hardware Tools
-# ------------------------------------------------------------------------------
-cask "raycast"
-cask "chatgpt"
-cask "vorssaint"
-cask "karabiner-elements"
-cask "appcleaner"
-cask "daisydisk"
-cask "aldente"
-cask "macs-fan-control"
-cask "onyx"
-cask "darrylmorley/whatcable/whatcable"
-cask "iina"
-
-# ------------------------------------------------------------------------------
-# Phase 4: Browsers
-# ------------------------------------------------------------------------------
+# --- Browsers ---
 cask "firefox"
 cask "zen"
 cask "google-chrome"
 
-# ------------------------------------------------------------------------------
-# Phase 5: Productivity & Notes
-# ------------------------------------------------------------------------------
-cask "microsoft-office" # Word, PowerPoint, Excel
-cask "obsidian"
+# --- Productivity, Notes & AI ---
 cask "notion"
+cask "obsidian"
+cask "chatgpt"
+cask "microsoft-office"
+
+# --- System Utilities, Security & Hardware Tools ---
+cask "raycast"
+cask "karabiner-elements"
+cask "appcleaner"
+cask "aldente"
+cask "macs-fan-control"
+cask "onyx"
+cask "daisydisk"
+cask "suspicious-package"
+cask "macpacker"
+cask "keka"
+cask "whatcable"
+cask "vorssaint"
+cask "protonvpn"
+
+# --- Media & Creative Suite ---
+cask "iina"
 cask "photocraft"
 cask "filmcraft"
 cask "pdfcraft"
 cask "effectcraft"
 
-# ------------------------------------------------------------------------------
-# Phase 6: Development & Game Engines
-# ------------------------------------------------------------------------------
+# --- Development & Virtualization ---
 cask "visual-studio-code"
 cask "godot"
 cask "unity-hub"
-
-# ------------------------------------------------------------------------------
-# Phase 7: Virtualization, Game Launchers & Emulators
-# ------------------------------------------------------------------------------
 cask "vmware-fusion"
-cask "heroic"
-cask "pcsx2"
-cask "dolphin"
 
-# ------------------------------------------------------------------------------
-# Phase 8: Games & Launchers
-# ------------------------------------------------------------------------------
-cask "discord"
+# --- Gaming & Emulation ---
 cask "steam"
 cask "epic-games"
-cask "roblox"
-cask "prismlauncher"
+cask "heroic"
+cask "discord"
+cask "prism-launcher"
 cask "modrinth"
 cask "curseforge"
+cask "pcsx2"
+cask "dolphin"
+cask "roblox"
 
-# ------------------------------------------------------------------------------
-# Mac App Store Apps (Requires signing into the App Store app first)
-# ------------------------------------------------------------------------------
+# --- Mac App Store Apps (requires signing in to App Store first) ---
 mas "Goodnotes", id: 1444383602
 mas "Mactracker", id: 430255202

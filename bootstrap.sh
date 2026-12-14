@@ -11,6 +11,8 @@ set -euo pipefail
 DOTFILES_REPO="${DOTFILES_REPO:-https://github.com/maddyy1312/dotfiles.git}"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
 BREWFILE_PATH="${BREWFILE_PATH:-$DOTFILES_DIR/Brewfile}"
+PLIST_LABEL="com.maddyy1312.weekly-maintenance"
+PLIST_DEST="$HOME/Library/LaunchAgents/${PLIST_LABEL}.plist"
 
 log() {
   printf "\n==> %s\n" "$1"
@@ -18,6 +20,35 @@ log() {
 
 warn() {
   printf "WARNING: %s\n" "$1" >&2
+}
+
+link_file() {
+  local src="$1"
+  local dest="$2"
+
+  if [[ ! -e "$src" ]]; then
+    warn "Source file missing, skipping symlink: $src"
+    return
+  fi
+
+  mkdir -p "$(dirname "$dest")"
+
+  if [[ -L "$dest" ]]; then
+    local current_target
+    current_target="$(readlink "$dest")"
+    if [[ "$current_target" == "$src" ]]; then
+      echo "Already linked: $dest -> $src"
+      return
+    fi
+    rm "$dest"
+  elif [[ -e "$dest" ]]; then
+    local backup="${dest}.backup.$(date +%Y%m%d%H%M%S)"
+    warn "Backing up existing $dest to $backup"
+    mv "$dest" "$backup"
+  fi
+
+  ln -s "$src" "$dest"
+  echo "Linked: $dest -> $src"
 }
 
 # 1. Ensure macOS
@@ -63,12 +94,82 @@ else
   git clone "$DOTFILES_REPO" "$DOTFILES_DIR"
 fi
 
+# Ensure scripts inside dotfiles are executable
+chmod +x "$DOTFILES_DIR/bootstrap.sh"
+if [[ -f "$DOTFILES_DIR/weekly-update.sh" ]]; then
+  chmod +x "$DOTFILES_DIR/weekly-update.sh"
+fi
+
 # 5. Run brew bundle
 if [[ -f "$BREWFILE_PATH" ]]; then
   log "Running brew bundle with $BREWFILE_PATH..."
   brew bundle --file="$BREWFILE_PATH"
 else
   warn "Brewfile not found at $BREWFILE_PATH. Skipping brew bundle."
+fi
+
+# 6. Symlink dotfiles into $HOME
+log "Symlinking dotfiles..."
+link_file "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
+link_file "$DOTFILES_DIR/.zprofile" "$HOME/.zprofile"
+link_file "$DOTFILES_DIR/.gitconfig" "$HOME/.gitconfig"
+link_file "$DOTFILES_DIR/.gitignore_global" "$HOME/.gitignore_global"
+link_file "$DOTFILES_DIR/Brewfile" "$HOME/.Brewfile"
+
+# 7. Install Eclipse Temurin Java versions (8, 16, 17, 21, 25) and default to latest (25)
+if command -v mise >/dev/null 2>&1; then
+  log "Installing Eclipse Temurin Java versions via mise..."
+  mise install java@temurin-8 java@temurin-16 java@temurin-17 java@temurin-21 java@temurin-25 || warn "Check mise Java version availability for any unsupported release."
+
+  log "Setting latest Java (temurin-25) as global default..."
+  mise use -g java@temurin-25 || warn "Could not set global default java@temurin-25."
+fi
+
+# 8. Install & persistently enable weekly maintenance LaunchAgent
+if [[ -f "$DOTFILES_DIR/weekly-update.sh" ]]; then
+  log "Configuring persistent weekly maintenance LaunchAgent..."
+  mkdir -p "$HOME/Library/LaunchAgents" "$HOME/.local/log"
+
+  cat > "$PLIST_DEST" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>${PLIST_LABEL}</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>${DOTFILES_DIR}/weekly-update.sh</string>
+    </array>
+
+    <!-- Runs every Sunday at 10:00 AM local time (runs on next wake if asleep) -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>0</integer>
+        <key>Hour</key>
+        <integer>10</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>${HOME}/.local/log/weekly-maintenance.launchd.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>${HOME}/.local/log/weekly-maintenance.launchd.err.log</string>
+</dict>
+</plist>
+EOF
+
+  USER_DOMAIN="gui/$(id -u)"
+  launchctl bootout "${USER_DOMAIN}/${PLIST_LABEL}" >/dev/null 2>&1 || true
+  launchctl enable "${USER_DOMAIN}/${PLIST_LABEL}"
+  launchctl bootstrap "${USER_DOMAIN}" "${PLIST_DEST}"
+  echo "Enabled and loaded ${PLIST_LABEL} (runs every Sunday at 10:00 AM)."
+else
+  warn "weekly-update.sh not found at $DOTFILES_DIR/weekly-update.sh. Skipping LaunchAgent setup."
 fi
 
 log "Bootstrap complete."
